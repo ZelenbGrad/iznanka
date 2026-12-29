@@ -27,10 +27,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  h1 span, .photo { animation: move 3.9s ease-in-out infinite; }
+  h1 span { animation: move 3.9s ease-in-out infinite; }
   h1 span:nth-child(odd) { --shift: -.69vw; }
-  h1 span:nth-child(even), .photo { --shift: .97vw; }
-  .dark .photo { --shift: -.97vw; }
+  h1 span:nth-child(even) { --shift: .97vw; }
+
   h1 span:nth-child(2n) { animation-delay: .15s; }
   h1 span:nth-child(3n) { animation-delay: .3s; }
   .thread { animation: stitch 3.9s ease-in-out infinite; }
@@ -55,7 +55,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  h1 span, .photo, .thread, .close-up img, article h2, blockquote {
+  h1 span, .thread, .close-up img, article h2, blockquote {
     animation: none;
     opacity: 1;
     transform: none;
