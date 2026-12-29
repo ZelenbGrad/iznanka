@@ -1,0 +1,195 @@
+@font-face {
+  font-family: Nametka;
+  src: url("../fonts/nametka.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PT Mono";
+  src: url("../fonts/pt-mono.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-garamond-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  --paper: #f6efe2;
+  --ink: #241f1c;
+  --thread: #b6211d;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "PT Mono", monospace;
+}
+
+h1, h2 {
+  font-family: Nametka, sans-serif;
+  font-weight: normal;
+  font-kerning: none;
+  color: var(--thread);
+}
+
+.masthead, .caption, .seam, footer h2 {
+  text-transform: uppercase;
+}
+
+.masthead {
+  margin: 0 3.75vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 6.4vw;
+  border-bottom: 1px solid;
+  font-size: 1.46vw;
+}
+
+
+h1 {
+  overflow: clip;
+  display: flex;
+  align-items: center;
+  padding-left: 2.43vw;
+  height: 25.13vw;
+  font-size: 20.75vw;
+  letter-spacing: .072em;
+  line-height: 1;
+}
+
+.close-up {
+  height: 31.74vw;
+  border-bottom: 3px solid var(--thread);
+  overflow: hidden;
+}
+
+.close-up img {
+  display: block;
+  width: 112.15%;
+  height: 160.23vw;
+  object-fit: cover;
+  margin: -35vw 0 0 -6.075%;
+}
+
+/* Три истории: снимок, заголовок, рассказ. */
+article {
+  height: 54.51vw;
+  display: grid;
+  padding: 0 3.75vw 0 6.875vw;
+  grid-template-columns: 32.64vw 48vw;
+  column-gap: 8.82vw;
+  grid-template-rows: 12.5vw 20.8vw 13.2vw 8.01vw;
+}
+
+.photo {
+  grid-area: 1 / 1 / 5 / 2;
+  width: 100%;
+  height: 46.63vw;
+  align-self: center;
+  object-fit: cover;
+}
+
+.dark {
+  --thread: #f87665;
+  background: var(--ink);
+  color: var(--paper);
+  grid-template-columns: 48vw 32.64vw;
+  column-gap: 10.61vw;
+  padding-left: 3.75vw;
+}
+
+.dark .photo { grid-column: 2; }
+
+.seam {
+  display: flex;
+  align-items: center;
+  font-size: 1.53vw;
+  color: var(--thread);
+}
+
+
+.thread {
+  width: 32.7vw;
+  height: 2px;
+  margin-left: 0;
+  background: repeating-linear-gradient(to right, currentColor 0 1.52vw, transparent 1.52vw 2.15vw);
+  position: relative;
+}
+
+.thread::after {
+  content: "";
+  position: absolute;
+  width: .7vw;
+  height: .7vw;
+  border-radius: 50%;
+  right: 0;
+  top: 50%;
+  background: currentColor;
+  transform: translateY(-50%);
+}
+
+article h2 {
+  font-size: 7.78vw;
+  line-height: 1.02;
+  letter-spacing: .007em;
+  margin-left: -.28vw;
+  align-self: center;
+}
+
+blockquote {
+  font: italic 2.64vw/1.235 "Cormorant Garamond", serif;
+  align-self: start;
+  padding-top: 1vw;
+}
+
+.caption { font-size: 1.46vw; padding-top: 1.39vw; }
+
+footer {
+  margin: .2vw 3.75vw 0;
+  border-top: 1px solid var(--thread);
+  padding: 1.4vw 0 3.7vw;
+}
+
+footer h2 {
+  margin-left: -.7vw;
+  font-size: 11.8vw;
+  line-height: 1.05;
+  letter-spacing: .07em;
+}
+
+footer p {
+  margin-top: 3.1vw;
+  font-size: 2.01vw;
+  line-height: 1.49;
+}
+
+@media (max-width: 720px) {
+  .masthead { height: 4vw; }
+  .close-up { height: 31.7vw; }
+  .close-up img { margin-top: -35vw; }
+  article, article.dark {
+    height: auto;
+    padding: 8vw 6vw;
+    display: flex;
+    flex-direction: column;
+    gap: 5vw;
+  }
+  .seam, .caption { font-size: 3.4vw; }
+  .seam { order: -2; }
+  .thread { margin-left: 0; width: 56vw; }
+  .thread::after { width: 1.5vw; height: 1.5vw; }
+  article h2 { order: -1; font-size: 13.7vw; align-self: start; }
+  .photo { width: 74vw; height: 105.7vw; margin: 2vw auto; }
+  blockquote { font-size: 6.7vw; line-height: 1.15; }
+  blockquote br, footer br { display: none; }
+  .caption { padding: 0; }
+  footer { padding: 6vw 0 9vw; }
+  footer p { font-size: 3.8vw; line-height: 1.45; }
+}

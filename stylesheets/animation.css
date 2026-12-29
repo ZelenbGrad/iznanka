@@ -1,0 +1,28 @@
+/* Один ход: 0,15 с покоя и 1,8 с движения. Обратный ход — в том же ритме. */
+@keyframes move {
+  0%, 3.85%, 100% { transform: translateY(0); }
+  50%, 53.85% { transform: translateY(var(--shift)); }
+}
+
+@keyframes stitch {
+  0%, 3.85%, 100% { width: 32.7vw; }
+  50%, 53.85% { width: 9vw; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  h1 span, .photo {
+    animation: move 3.9s ease-in-out infinite;
+  }
+
+  h1 span:nth-child(odd) { --shift: -.69vw; }
+  h1 span:nth-child(even), .photo { --shift: .97vw; }
+  .dark .photo { --shift: -.97vw; }
+  .thread { animation: stitch 3.9s ease-in-out infinite; }
+}
+
+@media (max-width: 720px) {
+  @keyframes stitch {
+    0%, 3.85%, 100% { width: 56vw; }
+    50%, 53.85% { width: 15.5vw; }
+  }
+}
