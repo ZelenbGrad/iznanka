@@ -1,28 +1,63 @@
-/* Один ход: 0,15 с покоя и 1,8 с движения. Обратный ход — в том же ритме. */
+/* Figma: A → B → A. Пауза 0,15 с и ход 1,8 с в каждом направлении. */
 @keyframes move {
   0%, 3.85%, 100% { transform: translateY(0); }
   50%, 53.85% { transform: translateY(var(--shift)); }
 }
 
 @keyframes stitch {
-  0%, 3.85%, 100% { width: 32.7vw; }
-  50%, 53.85% { width: 9vw; }
+  0%, 3.85%, 100% { width: var(--thread-wide); }
+  50%, 53.85% { width: var(--thread-narrow); }
+}
+
+/* Figma: обложка, состояние A = 100%, B = 102,5%. */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+
+/* Figma: появление заголовка A → B → C, цитата с задержкой. */
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.thread { --thread-wide: 32.7vw; --thread-narrow: 9vw; }
+@media (max-width: 720px) {
+  .thread { --thread-wide: 56vw; --thread-narrow: 15.5vw; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  h1 span, .photo {
-    animation: move 3.9s ease-in-out infinite;
-  }
-
+  h1 span, .photo { animation: move 3.9s ease-in-out infinite; }
   h1 span:nth-child(odd) { --shift: -.69vw; }
   h1 span:nth-child(even), .photo { --shift: .97vw; }
   .dark .photo { --shift: -.97vw; }
+  h1 span:nth-child(2n) { animation-delay: .15s; }
+  h1 span:nth-child(3n) { animation-delay: .3s; }
   .thread { animation: stitch 3.9s ease-in-out infinite; }
+  .close-up img { animation: breathe 7.8s ease-in-out infinite; }
+  article h2 { animation: reveal 1.8s ease-out both; }
+  blockquote { animation: reveal 1.8s .35s ease-out both; }
 }
 
-@media (max-width: 720px) {
-  @keyframes stitch {
-    0%, 3.85%, 100% { width: 56vw; }
-    50%, 53.85% { width: 15.5vw; }
+/* Прогрессивное улучшение: на поддерживающих браузерах проявление
+   синхронизируется с прокруткой, чтобы не проиграться за первым экраном.
+   В остальных браузерах остаётся обычное проявление по времени. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    article h2, blockquote {
+      animation-duration: auto;
+      animation-delay: 0s;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 75%;
+    }
+    blockquote { animation-range: entry 12% entry 88%; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  h1 span, .photo, .thread, .close-up img, article h2, blockquote {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }
