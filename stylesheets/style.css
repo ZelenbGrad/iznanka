@@ -38,197 +38,82 @@ h1, h2 {
   color: var(--thread);
 }
 
-.caption, footer h2 {
-  text-transform: uppercase;
+nav, .line, footer { display:flex; align-items:center; gap:3vw; }
+nav, footer { margin:0 4vw; }
+nav { border-bottom:1px solid; min-height:clamp(60px,5vw,100px); }
+a, button, .hint, .stop, .line, output {
+  font:inherit; font-size:clamp(13px,1.12vw,24px); text-transform:uppercase;
 }
-
-.masthead {
-  margin: 0 3.75vw;
-  height: 6.4vw;
-  border-bottom: 1px solid;
-}
-
-
-header { container-type: inline-size; }
-
+a, button { color:inherit; background:none; border:none; text-decoration:none; padding:12px 0; }
+a:hover, .stop:hover { color:var(--thread); }
+label, button, input { cursor:pointer; }
+.stop, .letter, .join { position:relative; display:block; }
+label input { position:absolute; width:1px; height:1px; opacity:0; }
+label:has(:focus-visible), :is(a,button,.comb input):focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+.stop, button, footer a { margin-left:auto; }
+.stop { padding:12px 0; }
+.stop span:first-of-type::before { content:"Ⅱ "; }
+.stop span:last-child::before { content:"▷ "; }
+label input:not(:checked) ~ span:last-child, label input:checked ~ span:nth-last-child(2) { display:none; }
+header { container-type:inline-size; }
 h1 {
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  padding-left: 2.43vw;
-  height: 25.13vw;
-  font-size: 20vw;
-  font-size: 20.65cqw;
-  letter-spacing: .072em;
-  line-height: 1;
+  display:flex; align-items:center; height:25cqw; padding-left:2.43cqw;
+  font-size:20.65cqw; letter-spacing:.072em; line-height:1; overflow:hidden;
 }
+.close-up { height:32vw; overflow:hidden; border-bottom:3px solid var(--thread); }
+.close-up img { display:block; width:112%; margin:-35% 0 0 -6%; transform-origin:50% 32%; }
+article { display:grid; align-items:center; padding:6vw; gap:8vw; grid-template-columns:34fr 46fr; }
+.photo { position:relative; aspect-ratio:1080/1544; width:100%; }
+.photo video, .photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.photo img { display:none; }
+body:has(.stop :checked) video { display:none; }
+body:has(.stop :checked) .photo img { display:block; }
+h2 { font-size:7.6vw; line-height:1.04; }
+blockquote,.inside { font:italic 2.7vw/1.2 "Cormorant Garamond",serif; }
+blockquote { margin-top:3vw; max-width:23em; }
+.thread { width:95%; height:2px; margin-bottom:6vw; border-top:2px dashed var(--thread); position:relative; }
+.thread::after { content:""; position:absolute; right:0; top:-.45vw; width:.8vw; height:.8vw; background:var(--thread); border-radius:50%; }
 
-.close-up {
-  height: 31.74vw;
-  border-bottom: 3px solid var(--thread);
-  overflow: hidden;
+/* Шпильки — нативные флажки. Счётчик меняется и без скриптов. */
+.pins { background:var(--thread); color:var(--paper); padding:3vw 6vw; counter-reset:left 40; }
+.line { border-bottom:1px solid; padding-bottom:1vw; }
+button, .hint, footer a { text-decoration:underline; text-underline-offset:.32em; }
+.comb { display:grid; grid-template-columns:repeat(20,1fr); gap:1vw 0; margin:2vw 0; }
+.comb input { appearance:none; margin:0; width:100%; height:7vw; color:inherit; display:grid; place-items:center; }
+.comb input::before {
+  content:""; width:19%; height:72%; border:clamp(2px,.18vw,5px) solid;
+  border-bottom:none; border-radius:100px 100px 0 0; transform:rotate(12deg);
 }
+.comb input:nth-child(3n)::before { transform:rotate(-9deg); }
+.comb input:checked { counter-increment:left -1; }
+.comb input:checked::before { opacity:.25; transform:translateY(-28%) rotate(80deg) scale(.5); }
+output { display:block; text-align:center; }
+output::after { content:counter(left); }
+.pins:not(:has(input:not(:checked))) output { font-size:0; }
+.pins:not(:has(input:not(:checked))) output::after { content:"Я уснула у неё на коленях."; font:italic 2rem "Cormorant Garamond",serif; }
 
-.close-up img {
-  display: block;
-  width: 112.15%;
-  height: 160.23vw;
-  object-fit: cover;
-  margin: -35vw 0 0 -6.075%;
+/* Клятвы — разворот с запиской. */
+#vows { background:var(--ink); color:var(--paper); --thread:#f87665; grid-template-columns:1fr 32vw 1fr; gap:3vw; padding:7vw 4vw; }
+#vows h2 { font-size:5.35vw; }
+.letter { perspective:1000px; text-align:center; }
+.paper { display:grid; position:relative; background:var(--paper); color:var(--ink); transform:rotate(4deg); margin:0 auto 3vw; }
+.inside { padding:2vw; text-align:left; font-size:2.15vw; }
+.flap {
+  position:absolute; inset:0; display:grid; place-items:center; transform-origin:top;
+  background:linear-gradient(155deg,#fff9ed,#e9dbc7); color:#b6211d; font:5vw Nametka,sans-serif;
+  border:1px dashed; outline:6px solid var(--paper); backface-visibility:hidden;
 }
-
-/* Три истории: снимок, заголовок, рассказ. */
-article {
-  height: 54.51vw;
-  display: grid;
-  padding: 0 3.75vw 0 6.875vw;
-  grid-template-columns: 32.64vw 48vw;
-  column-gap: 8.82vw;
-  grid-template-rows: 12.5vw 20.8vw 13.2vw 8.01vw;
-}
-
-.photo {
-  grid-area: 1 / 1 / 5 / 2;
-  width: 100%;
-  height: 46.63vw;
-  align-self: center;
-  position: relative;
-}
-
-.dark {
-  --thread: #f87665;
-  background: var(--ink);
-  color: var(--paper);
-  grid-template-columns: 48vw 32.64vw;
-  column-gap: 10.61vw;
-  padding-left: 3.75vw;
-}
-
-.dark .photo { grid-column: 2; }
-
-.seam {
-  display: flex;
-  align-items: center;
-  /* The line begins at the same position in both light and dark stories. */
-  padding-inline-start: 12.64vw;
-  color: var(--thread);
-}
-
-
-.thread {
-  width: 32.7vw;
-  flex-shrink: 0;
-  height: 2px;
-  margin-left: 0;
-  background: repeating-linear-gradient(to right, currentColor 0 1.52vw, transparent 1.52vw 2.15vw);
-  position: relative;
-}
-
-.thread::after {
-  content: "";
-  position: absolute;
-  width: .7vw;
-  height: .7vw;
-  border-radius: 50%;
-  right: 0;
-  top: 50%;
-  background: currentColor;
-  transform: translateY(-50%);
-}
-
-article h2 {
-  font-size: 7.78vw;
-  line-height: 1.02;
-  letter-spacing: .007em;
-  margin-left: -.28vw;
-  align-self: center;
-}
-
-blockquote {
-  font: italic 2.64vw/1.235 "Cormorant Garamond", serif;
-  align-self: start;
-  padding-top: 1vw;
-}
-
-.caption { font-size: 1.46vw; padding-top: 1.39vw; }
-
-footer {
-  margin: .2vw 3.75vw 0;
-  border-top: 1px solid var(--thread);
-  min-height: 27.1vw;
-  padding: 1.4vw 0 3.7vw;
-}
-
-footer h2 {
-  margin-left: -.7vw;
-  font-size: 11.8vw;
-  line-height: 1.05;
-  letter-spacing: .07em;
-}
-
-footer p {
-  margin-top: 3.1vw;
-  font-size: 2.01vw;
-  line-height: 1.49;
-}
-
-/* До 720 px: читаемый вертикальный макет без горизонтальной прокрутки. */
-@media (max-width: 720px) {
-  .masthead { height: 4vw; }
-  .close-up { height: 31.7vw; border-bottom-width: 1px; }
-  .close-up img { margin-top: -35vw; }
-  article, article.dark {
-    height: auto;
-    padding: 5vw 4.6vw 6vw;
-    display: flex;
-    flex-direction: column;
-    gap: 3vw;
-  }
-  .seam { order: -2; padding-inline-start: 0; min-height: 5px; }
-  .thread {
-    width: 56vw;
-    background: repeating-linear-gradient(to right,
-      currentColor 0 2.6vw, transparent 2.6vw 3.7vw);
-  }
-  .thread::after { width: 1.5vw; height: 1.5vw; }
-  article h2 {
-    order: -1;
-    font-size: clamp(36px, 12vw, 86px);
-    align-self: start;
-    margin: 0;
-  }
-  .photo {
-    width: 80vw;
-    height: auto;
-    aspect-ratio: 7 / 10;
-    margin: 0 auto;
-  }
-  blockquote {
-    font-size: clamp(16px, 4.8vw, 30px);
-    line-height: 1.24;
-    padding-top: 0;
-  }
-  blockquote br, footer br { display: none; }
-  .caption { font-size: clamp(12px, 3.2vw, 19px); padding: 0; }
-  footer { min-height: 0; padding: 3vw 0 6vw; }
-  footer p { font-size: clamp(12px, 3.4vw, 20px); line-height: 1.45; }
-}
-
-/* Не меняем плакат на больших экранах, оставляем читаемый текст на узких. */
-@media (max-width: 360px) {
-  article h2 { font-size: 11.6vw; }
-  .caption { font-size: 12px; }
-}
-
-.photo video, .photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.photo img { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .photo video { display: none; }
-  .photo img { display: block; }
-}
+.letter:has(:checked) .flap { transform:rotateX(175deg); }
+.letter:has(:checked) .paper { transform:rotate(-3deg); }
+.hint { display:block; text-align:center; padding:12px 0; }
+.ribbon { display:flex; overflow:hidden; background:var(--thread); color:var(--paper); padding:1.2vw 0; }
+.ribbon div { flex:none; white-space:nowrap; font:italic 4vw/1.15 "Cormorant Garamond",serif; }
+#rings { grid-template-columns:46fr 34fr; }
+.join { width:fit-content; color:var(--thread); margin-top:3vw; }
+.pair { display:flex; justify-content:center; padding:1vw 0; gap:1vw; }
+.pair i { width:8vw; aspect-ratio:1; border:clamp(3px,.4vw,9px) solid; border-radius:50%; }
+.pair i+i { border-style:dashed; }
+.join:has(:checked) i:first-child { transform:translateX(56.25%); }
+.join:has(:checked) i:last-child { transform:translateX(-56.25%) scale(.71) rotate(90deg); }
+footer { border-top:1px solid var(--thread); padding:3vw 0; }
+footer p { max-width:22em; font-size:clamp(14px,1.4vw,28px); }

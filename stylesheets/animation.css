@@ -1,63 +1,24 @@
-/* Figma: A → B → A. Пауза 0,15 с и ход 1,8 с в каждом направлении. */
-@keyframes move {
-  0%, 3.85%, 100% { transform: translateY(0); }
-  50%, 53.85% { transform: translateY(var(--shift)); }
-}
-
-@keyframes stitch {
-  0%, 3.85%, 100% { width: var(--thread-wide); }
-  50%, 53.85% { width: var(--thread-narrow); }
-}
-
-/* Figma: обложка, состояние A = 100%, B = 102,5%. */
-@keyframes breathe {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.025); }
-}
-
-/* Figma: появление заголовка A → B → C, цитата с задержкой. */
-@keyframes reveal {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.thread { --thread-wide: 32.7vw; --thread-narrow: 9vw; }
-@media (max-width: 720px) {
-  .thread { --thread-wide: 56vw; --thread-narrow: 15.5vw; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  h1 span { animation: move 3.9s ease-in-out infinite; }
-  h1 span:nth-child(odd) { --shift: -.69vw; }
-  h1 span:nth-child(even) { --shift: .97vw; }
-
-  h1 span:nth-child(2n) { animation-delay: .15s; }
-  h1 span:nth-child(3n) { animation-delay: .3s; }
-  .thread { animation: stitch 3.9s ease-in-out infinite; }
-  .close-up img { animation: breathe 7.8s ease-in-out infinite; }
-  article h2 { animation: reveal 1.8s ease-out both; }
-  blockquote { animation: reveal 1.8s .35s ease-out both; }
-}
-
-/* Прогрессивное улучшение: на поддерживающих браузерах проявление
-   синхронизируется с прокруткой, чтобы не проиграться за первым экраном.
-   В остальных браузерах остаётся обычное проявление по времени. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    article h2, blockquote {
-      animation-duration: auto;
-      animation-delay: 0s;
-      animation-timeline: view(block);
-      animation-range: entry 0% entry 75%;
-    }
-    blockquote { animation-range: entry 12% entry 88%; }
+@keyframes lift { 50% { transform:translateY(var(--shift)); } }
+@keyframes zoom { 50% { transform:scale(1.035); } }
+@keyframes pull { 45%,55% { width:23%; } }
+@keyframes run { to { transform:translateX(-100%); } }
+@keyframes turn { to { transform:rotate(360deg); } }
+@keyframes appear { from { opacity:0; transform:translateY(25px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion:no-preference) {
+  html { scroll-behavior:smooth; }
+  h1 span { --shift:-.8vw; animation:lift 3.9s ease-in-out infinite; }
+  h1 span:nth-child(even) { --shift:1vw; animation-delay:.18s; }
+  h1 span:nth-child(3n) { animation-delay:.36s; }
+  .close-up img { animation:zoom 7.8s ease-in-out infinite; }
+  .thread { animation:pull 4s ease-in-out infinite; }
+  .ribbon div { animation:run 36s linear infinite; }
+  .ribbon:hover div { animation-play-state:paused; }
+  .comb input::before { transition:transform .45s,opacity .45s; }
+  .comb input:hover:not(:checked)::before { transform:translateY(-14%) rotate(0); }
+  .paper,.flap,.pair i { transition:transform .85s cubic-bezier(.45,0,.2,1); }
+  .join:not(:has(:checked)) i+i { animation:turn 35s linear infinite; }
+  @supports (animation-timeline:view()) {
+    blockquote,article h2 { animation:appear linear both; animation-timeline:view(); animation-range:entry 0% entry 75%; }
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  h1 span, .thread, .close-up img, article h2, blockquote {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
+  body:has(.stop :checked) * { animation:none; transition:none; }
 }
